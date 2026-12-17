@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* 디자인 토큰 원본 값 (CLAUDE.md 표와 동일). 다크 모드는 값만 바뀐다. */
+:root {
+  --tk-primary: #3182f6;
+  --tk-surface-page: #f2f4f6;
+  --tk-surface-card: #ffffff;
+  --tk-text-primary: #191f28;
+  --tk-text-secondary: #4e5968;
+  --tk-text-muted: #8b95a1;
+  --tk-text-on-primary: #ffffff;
+  --tk-border-default: #e5e8eb;
+  --tk-label-blue: #3182f6;
+  --tk-label-blue-soft: #e8f3ff;
+  --tk-label-green: #12a150;
+  --tk-label-green-soft: #e3f8ec;
+  --tk-label-orange: #f76808;
+  --tk-label-orange-soft: #fff1e5;
+  --tk-label-pink: #e5397a;
+  --tk-label-pink-soft: #ffeaf1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tk-primary: #4d94ff;
+    --tk-surface-page: #101014;
+    --tk-surface-card: #1c1c22;
+    --tk-text-primary: #f1f3f5;
+    --tk-text-secondary: #b3bac2;
+    --tk-text-muted: #6e7783;
+    --tk-text-on-primary: #ffffff;
+    --tk-border-default: #2a2a33;
+    --tk-label-blue: #6aa6ff;
+    --tk-label-blue-soft: #1d2a40;
+    --tk-label-green: #3ccb7f;
+    --tk-label-green-soft: #17302a;
+    --tk-label-orange: #ff9446;
+    --tk-label-orange-soft: #3a2817;
+    --tk-label-pink: #ff6fa2;
+    --tk-label-pink-soft: #3b1d2a;
+  }
+}
+
+/*
+ * 토큰 이름 → Tailwind 클래스
+ *   색:     bg-primary, bg-surface-page, text-text-primary, border-border-default, bg-label-blue-soft ...
+ *   간격:   p-space-16, gap-space-8, mt-space-24 ...
+ *   모서리: rounded-sm(12) / rounded-md(16) / rounded-lg(20) / rounded-xl(24) / rounded-full(999)
+ *   글자:   text-heading-xl, text-title-md, text-body-md, text-caption-sm, text-button-md ...
+ *   글꼴:   font-sans (Noto Sans KR)
+ */
+@theme inline {
+  /* 색 */
+  --color-primary: var(--tk-primary);
+  --color-surface-page: var(--tk-surface-page);
+  --color-surface-card: var(--tk-surface-card);
+  --color-text-primary: var(--tk-text-primary);
+  --color-text-secondary: var(--tk-text-secondary);
+  --color-text-muted: var(--tk-text-muted);
+  --color-text-on-primary: var(--tk-text-on-primary);
+  --color-border-default: var(--tk-border-default);
+  --color-label-blue: var(--tk-label-blue);
+  --color-label-blue-soft: var(--tk-label-blue-soft);
+  --color-label-green: var(--tk-label-green);
+  --color-label-green-soft: var(--tk-label-green-soft);
+  --color-label-orange: var(--tk-label-orange);
+  --color-label-orange-soft: var(--tk-label-orange-soft);
+  --color-label-pink: var(--tk-label-pink);
+  --color-label-pink-soft: var(--tk-label-pink-soft);
+
+  /* 간격 (Tailwind 기본 숫자 간격과 겹치지 않게 space- 접두어 유지) */
+  --spacing-space-4: 4px;
+  --spacing-space-8: 8px;
+  --spacing-space-12: 12px;
+  --spacing-space-16: 16px;
+  --spacing-space-20: 20px;
+  --spacing-space-24: 24px;
+  --spacing-space-34: 34px;
+  --spacing-space-48: 48px;
+  --spacing-space-64: 64px;
+
+  /* 모서리 */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* 글꼴 */
+  --font-sans: "Noto Sans KR", sans-serif;
+
+  /* 텍스트 스타일: 크기 / 행간 / 자간 / 굵기 */
+  --text-heading-xl: 28px;
+  --text-heading-xl--line-height: 38px;
+  --text-heading-xl--letter-spacing: -0.8px;
+  --text-heading-xl--font-weight: 700;
+
+  --text-heading-lg: 26px;
+  --text-heading-lg--line-height: 36px;
+  --text-heading-lg--letter-spacing: -0.8px;
+  --text-heading-lg--font-weight: 700;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.4px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 17px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.3px;
+  --text-title-md--font-weight: 700;
+
+  --text-label-md: 15px;
+  --text-label-md--line-height: 22px;
+  --text-label-md--letter-spacing: -0.2px;
+  --text-label-md--font-weight: 700;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 28px;
+  --text-body-md--letter-spacing: -0.2px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: -0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-caption-md: 15px;
+  --text-caption-md--line-height: 22px;
+  --text-caption-md--letter-spacing: -0.2px;
+  --text-caption-md--font-weight: 500;
+
+  --text-caption-sm: 13px;
+  --text-caption-sm--line-height: 18px;
+  --text-caption-sm--letter-spacing: 0px;
+  --text-caption-sm--font-weight: 500;
+
+  --text-button-md: 17px;
+  --text-button-md--line-height: 24px;
+  --text-button-md--letter-spacing: -0.2px;
+  --text-button-md--font-weight: 700;
+}
+
+body {
+  @apply bg-surface-page font-sans text-body-md text-text-primary;
+}

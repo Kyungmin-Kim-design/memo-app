@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메모 - 홈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#3182f6;
+  --surface-page:#f2f4f6;
+  --surface-card:#fff;
+  --text-primary:#191f28;
+  --text-secondary:#4e5968;
+  --text-muted:#8b95a1;
+  --text-on-primary:#fff;
+  --blue-soft:#e8f3ff; --green-soft:#e3f8ec; --orange-soft:#fff1e5; --pink-soft:#ffeaf1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#dfe3e8;font-family:'Noto Sans KR',sans-serif;display:flex;justify-content:center}
+.screen{width:100%;max-width:390px;min-height:844px;height:100vh;min-height:844px;background:var(--surface-page);
+  display:flex;flex-direction:column;gap:16px;padding:64px 16px 34px;position:relative}
+.main{flex:1;display:flex;flex-direction:column;gap:16px;overflow-y:auto;min-height:0;scrollbar-width:none}
+.main::-webkit-scrollbar{display:none}
+.header{display:flex;flex-direction:column;gap:8px;padding:0 8px}
+.date{font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.2px;color:var(--text-muted)}
+h1{font-size:28px;line-height:38px;font-weight:700;letter-spacing:-.8px;color:var(--text-primary)}
+h1 em{font-style:normal;color:var(--color-primary)}
+.filter{display:flex;gap:8px;padding:0 4px}
+.chip{height:36px;padding:0 16px;border:0;border-radius:999px;background:var(--surface-card);color:var(--text-secondary);
+  font:700 15px/22px 'Noto Sans KR',sans-serif;letter-spacing:-.2px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--color-primary);color:var(--text-on-primary)}
+.card{background:var(--surface-card);border-radius:24px;padding:8px 0;display:flex;flex-direction:column;flex-shrink:0}
+.card-head{height:40px;display:flex;align-items:center;gap:4px;padding:12px 16px 4px 20px}
+.card-head h2{flex:1;font-size:15px;line-height:22px;font-weight:700;letter-spacing:-.2px;color:var(--text-primary)}
+.card-head svg{width:16px;height:16px;flex-shrink:0}
+.more{display:flex;align-items:center;gap:4px;border:0;background:none;cursor:pointer;
+  font:500 15px/22px 'Noto Sans KR',sans-serif;letter-spacing:-.2px;color:var(--text-muted)}
+.memo{height:72px;display:flex;align-items:center;gap:16px;padding:12px 20px;cursor:pointer}
+.tile{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tile svg{width:22px;height:22px}
+.blue{background:var(--blue-soft);color:#3182f6}
+.green{background:var(--green-soft);color:#12a150}
+.orange{background:var(--orange-soft);color:#f76808}
+.pink{background:var(--pink-soft);color:#e5397a}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.title{font-size:17px;line-height:24px;font-weight:700;letter-spacing:-.3px;color:var(--text-primary)}
+.prev{font-size:14px;line-height:20px;font-weight:400;letter-spacing:-.1px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.when{font-size:13px;line-height:18px;font-weight:500;color:var(--text-muted);white-space:nowrap}
+.btn{height:56px;border:0;border-radius:16px;background:var(--color-primary);color:var(--text-on-primary);
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:0 24px;width:100%;flex-shrink:0;cursor:pointer;
+  font:700 17px/24px 'Noto Sans KR',sans-serif;letter-spacing:-.2px}
+.btn svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="note" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.41667 3.66667H12.8333L16.5 7.33333V18.3333H6.41667V3.66667Z"/>
+    <path d="M12.8333 3.66667V7.33333H16.5M9.16667 11H13.75M9.16667 14.6667H13.75"/>
+  </symbol>
+</svg>
+
+<div class="screen">
+  <div class="main">
+    <div class="header">
+      <p class="date">10월 30일 금요일</p>
+      <h1>오늘까지 메모를<br><em>128개</em> 남겼어요</h1>
+    </div>
+
+    <div class="filter">
+      <button class="chip on">전체</button>
+      <button class="chip">업무</button>
+      <button class="chip">개인</button>
+      <button class="chip">아이디어</button>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#3182F6" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.33333H10L9.4 5.8L11.3333 8H4.66667L6.6 5.8L6 2.33333Z"/><path d="M8 8V13.3333"/></svg>
+        <h2>고정한 메모</h2>
+      </div>
+      <div class="memo">
+        <div class="tile blue"><svg><use href="#note"/></svg></div>
+        <div class="txt"><p class="title">디자인 리뷰 회의록</p><p class="prev">검수 기준과 다음 할 일 정리</p></div>
+        <span class="when">오늘</span>
+      </div>
+      <div class="memo">
+        <div class="tile green"><svg><use href="#note"/></svg></div>
+        <div class="txt"><p class="title">주말 등산 준비</p><p class="prev">물 두 병, 간식, 바람막이 챙기기</p></div>
+        <span class="when">어제</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>최근 메모</h2>
+        <button class="more">전체 보기
+          <svg viewBox="0 0 16 16" fill="none" stroke="#8B95A1" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4L10 8L6 12"/></svg>
+        </button>
+      </div>
+      <div class="memo">
+        <div class="tile pink"><svg><use href="#note"/></svg></div>
+        <div class="txt"><p class="title">장보기 목록</p><p class="prev">우유, 계란, 사과, 커피 원두</p></div>
+        <span class="when">오늘</span>
+      </div>
+      <div class="memo">
+        <div class="tile orange"><svg><use href="#note"/></svg></div>
+        <div class="txt"><p class="title">앱 아이콘 아이디어</p><p class="prev">메모지 모서리가 접힌 모양</p></div>
+        <span class="when">오늘</span>
+      </div>
+      <div class="memo">
+        <div class="tile green"><svg><use href="#note"/></svg></div>
+        <div class="txt"><p class="title">읽을 책</p><p class="prev">디자인 시스템 책 두 권</p></div>
+        <span class="when">어제</span>
+      </div>
+    </section>
+  </div>
+
+  <button class="btn">
+    <svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.16667V15.8333M4.16667 10H15.8333"/></svg>
+    새 메모 쓰기
+  </button>
+</div>
+</body>
+</html>

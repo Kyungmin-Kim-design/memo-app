@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>홈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #3182f6;
+    --page: #f2f4f6;
+    --card: #ffffff;
+    --text-primary: #191f28;
+    --text-secondary: #4e5968;
+    --text-muted: #8b95a1;
+    --blue-soft: #e8f3ff;
+    --green-soft: #e3f8ec;
+    --pink-soft: #ffeaf1;
+    --orange-soft: #fff1e5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    font-family: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  .screen {
+    width: 100%;
+    max-width: 390px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 64px 16px 34px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ico { display: block; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
+  .header { padding: 0 8px; }
+  .date { font-size: 15px; font-weight: 500; line-height: 22px; letter-spacing: -0.2px; color: var(--text-muted); }
+  .title { margin-top: 8px; font-size: 28px; font-weight: 700; line-height: 38px; letter-spacing: -0.8px; }
+  .title em { font-style: normal; color: var(--primary); }
+
+  .chips { display: flex; gap: 8px; margin-top: 16px; padding: 0 4px; }
+  .chip {
+    height: 36px; padding: 0 16px; border: 0; border-radius: 999px;
+    background: var(--card); color: var(--text-secondary);
+    font-family: inherit; font-size: 15px; font-weight: 700; line-height: 22px; letter-spacing: -0.2px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .chip[aria-pressed="true"] { background: var(--primary); color: #fff; }
+
+  .card { margin-top: 16px; padding: 21px 20px 20px; background: var(--card); border-radius: 24px; }
+  .card-head { display: flex; align-items: center; min-height: 22px; font-size: 15px; font-weight: 700; line-height: 22px; letter-spacing: -0.2px; }
+  .card-head .pin { color: var(--primary); margin-right: 4px; }
+  .more { margin-left: auto; display: flex; align-items: center; gap: 5px; margin-right: -4px; border: 0; background: none; font-family: inherit; font-size: 15px; font-weight: 500; line-height: 22px; letter-spacing: -0.2px; color: var(--text-muted); cursor: pointer; }
+
+  .list { list-style: none; margin-top: 17px; display: flex; flex-direction: column; gap: 24px; }
+  .item { display: flex; align-items: center; gap: 16px; }
+  .tile { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .tile.blue { background: var(--blue-soft); color: #3182f6; }
+  .tile.green { background: var(--green-soft); color: #12a150; }
+  .tile.pink { background: var(--pink-soft); color: #e5397a; }
+  .tile.orange { background: var(--orange-soft); color: #f76808; }
+  .body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .item-title { font-size: 17px; font-weight: 700; line-height: 24px; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item-sub { font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.1px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item-date { flex: none; font-size: 13px; font-weight: 500; line-height: 18px; color: var(--text-muted); }
+
+  .cta {
+    margin-top: auto; padding-top: 28px;
+  }
+  .cta button {
+    width: 100%; height: 56px; border: 0; border-radius: 16px;
+    background: var(--primary); color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: inherit; font-size: 17px; font-weight: 700; line-height: 24px; letter-spacing: -0.2px;
+    cursor: pointer;
+  }
+  .cta button:active { filter: brightness(.95); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M6 2.33333H10L9.4 5.8L11.3333 8H4.66667L6.6 5.8L6 2.33333Z" stroke-width="1.33333"/><path d="M8 8V13.3333" stroke-width="1.33333"/></symbol>
+  <symbol id="i-note" viewBox="0 0 22 22"><path d="M6.41667 3.66667H12.8333L16.5 7.33333V18.3333H6.41667V3.66667Z" stroke-width="1.83333"/><path d="M12.8333 3.66667V7.33333H16.5M9.16667 11H13.75M9.16667 14.6667H13.75" stroke-width="1.83333"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 4L10 8L6 12" stroke-width="1.33333"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.16667V15.8333M4.16667 10H15.8333" stroke-width="1.66667"/></symbol>
+</svg>
+
+<main class="screen">
+  <header class="header">
+    <p class="date">10월 30일 금요일</p>
+    <h1 class="title">오늘까지 메모를<br><em>128개</em> 남겼어요</h1>
+  </header>
+
+  <nav class="chips" aria-label="메모 분류">
+    <button class="chip" type="button" aria-pressed="true">전체</button>
+    <button class="chip" type="button" aria-pressed="false">업무</button>
+    <button class="chip" type="button" aria-pressed="false">개인</button>
+    <button class="chip" type="button" aria-pressed="false">아이디어</button>
+  </nav>
+
+  <section class="card" aria-labelledby="pinned">
+    <div class="card-head">
+      <svg class="ico pin" width="16" height="16"><use href="#i-pin"/></svg>
+      <h2 id="pinned" style="font:inherit;letter-spacing:inherit">고정한 메모</h2>
+    </div>
+    <ul class="list">
+      <li class="item">
+        <span class="tile blue"><svg class="ico" width="22" height="22"><use href="#i-note"/></svg></span>
+        <div class="body"><p class="item-title">디자인 리뷰 회의록</p><p class="item-sub">검수 기준과 다음 할 일 정리</p></div>
+        <span class="item-date">오늘</span>
+      </li>
+      <li class="item">
+        <span class="tile green"><svg class="ico" width="22" height="22"><use href="#i-note"/></svg></span>
+        <div class="body"><p class="item-title">주말 등산 준비</p><p class="item-sub">물 두 병, 간식, 바람막이 챙기기</p></div>
+        <span class="item-date">어제</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="recent">
+    <div class="card-head">
+      <h2 id="recent" style="font:inherit;letter-spacing:inherit">최근 메모</h2>
+      <button class="more" type="button">전체 보기<svg class="ico" width="16" height="16"><use href="#i-chev"/></svg></button>
+    </div>
+    <ul class="list">
+      <li class="item">
+        <span class="tile pink"><svg class="ico" width="22" height="22"><use href="#i-note"/></svg></span>
+        <div class="body"><p class="item-title">장보기 목록</p><p class="item-sub">우유, 계란, 사과, 커피 원두</p></div>
+        <span class="item-date">오늘</span>
+      </li>
+      <li class="item">
+        <span class="tile orange"><svg class="ico" width="22" height="22"><use href="#i-note"/></svg></span>
+        <div class="body"><p class="item-title">앱 아이콘 아이디어</p><p class="item-sub">메모지 모서리가 접힌 모양</p></div>
+        <span class="item-date">오늘</span>
+      </li>
+      <li class="item">
+        <span class="tile green"><svg class="ico" width="22" height="22"><use href="#i-note"/></svg></span>
+        <div class="body"><p class="item-title">읽을 책</p><p class="item-sub">디자인 시스템 책 두 권</p></div>
+        <span class="item-date">어제</span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <button type="button"><svg class="ico" width="20" height="20"><use href="#i-plus"/></svg>새 메모 쓰기</button>
+  </div>
+</main>
+</body>
+</html>
