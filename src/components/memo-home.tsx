@@ -152,9 +152,12 @@ export function MemoHome() {
         <div className="flex flex-col gap-space-8 px-space-8">
           <p className="min-h-[22px] text-caption-md text-text-muted">{today}</p>
           <h1 className="text-heading-xl text-text-primary">
-            오늘까지 메모를
+            You&apos;ve left
             <br />
-            <span className="text-primary">{memos.length}개</span> 남겼어요
+            <span className="text-primary">
+              {memos.length} {memos.length === 1 ? "memo" : "memos"}
+            </span>{" "}
+            so far
           </h1>
         </div>
 
